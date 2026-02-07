@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day ❤️</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+background:linear-gradient(#ff9a9e,#fad0c4);
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+overflow:hidden;
+}
+
+.container{text-align:center;}
+
+.rose{
+font-size:90px;
+cursor:pointer;
+animation:float 2s infinite alternate;
+}
+
+@keyframes float{
+from{transform:translateY(0);}
+to{transform:translateY(-20px);}
+}
+
+.message{
+display:none;
+background:white;
+padding:20px;
+border-radius:15px;
+margin-top:15px;
+box-shadow:0 0 20px rgba(0,0,0,.2);
+}
+
+img{
+width:200px;
+border-radius:50%;
+margin-top:10px;
+}
+
+.heart{
+position:absolute;
+color:red;
+animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+from{top:-10%;}
+to{top:110%;}
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://docs.google.com/uc?export=download&id=1W7u0HnW5n4Tn" type="audio/mp3">
+</audio>
+
+<div class="container">
+<h2>Tap the Rose 🌹</h2>
+
+<div class="rose" onclick="show()">🌹</div>
+
+<div class="message" id="msg">
+<img id="pic">
+<h3>Happy Rose Day ❤️</h3>
+
+<p>
+I’m sorry I couldn’t give you a real rose this Rose Day…  
+but here’s my little virtual gift for my cutie pie ❤️  
+Every petal carries my love, every heartbeat whispers your name.  
+Thank you for being my smile, my comfort, and my happiness.  
+This rose is small… but my love for you is endless 🌹✨
+</p>
+
+</div>
+</div>
+
+<script>
+function show(){
+document.getElementById("msg").style.display="block";
+}
+
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"%";
+h.style.fontSize=Math.random()*20+10+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),4000);
+},300);
+</script>
+<script>
+const img = document.getElementById("pic");
+
+fetch("partner.jpg")
+.then(res => res.blob())
+.then(blob => {
+img.src = URL.createObjectURL(blob);
+});
+</script>
+</body>
+</html>
